@@ -2,874 +2,225 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Phonics Land 喜慶學習樂園</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Phonics Land - 7日免費試玩</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;600;700;800;900&family=Noto+Sans+HK:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{'laisee-red':'#E60012','bright-gold':'#FFD700','deep-gold':'#C9A227','cream-card':'#FFFDF5','card-gray':'#666666'},fontFamily:{sans:['Inter','Noto Sans HK','sans-serif'],display:['Fredoka','Inter','Noto Sans HK','sans-serif']}}}}</script>
 <style>
-    /* ================= 嚴格色彩法則 ================= */
-    :root {
-        --red: #E60012;       /* 底色 - 利是紅 */
-        --gold: #FFD700;      /* 大字 - 金色 (必須在紅底上) */
-        --deep-gold: #C9A227; /* 遊戲名/小標題 - 深金色 (必須在白卡上) */
-        --card: #FFFDF5;      /* 卡片底 - 暖白 */
-        --grey: #666666;      /* 卡片內細字 - 灰色 */
-        
-        /* 輔助色 */
-        --gold-gradient: linear-gradient(180deg, #FFF1A0 0%, #FFD700 50%, #D4AF37 100%);
-        --gold-shadow: 0 4px 0 #B8860B;
-        --red-gradient: linear-gradient(135deg, #FF2A2A 0%, #E60012 100%);
-    }
-
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-        background-color: #333; /* 外層背景 */
-        font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "Microsoft JhengHei", sans-serif;
-        display: flex;
-        justify-content: center;
-        min-height: 100vh;
-    }
-
-    /* 模擬手機屏幕 */
-    .app-container {
-        width: 100%;
-        max-width: 430px;
-        min-height: 100vh;
-        background-color: var(--red);
-        position: relative;
-        overflow-x: hidden;
-        /* 增加一點紅底暗紋質感 */
-        background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
-        background-size: 20px 20px;
-        box-shadow: 0 0 30px rgba(0,0,0,0.5);
-    }
-
-    /* ================= 頁面切換控制 ================= */
-    .page {
-        display: none;
-        padding: 20px 20px 100px 20px;
-        animation: fadeIn 0.3s ease;
-    }
-    .page.active { display: block; }
-    
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ================= 全局大字體 ================= */
-    .page-title {
-        color: var(--gold);
-        font-size: 32px;
-        font-weight: 900;
-        text-align: center;
-        text-shadow: 0 3px 6px rgba(0,0,0,0.3), 0 1px 0 #B8860B;
-        margin-bottom: 20px;
-        letter-spacing: 1px;
-    }
-
-    /* ================= 頂部裝飾 (模擬圖中燈籠/雲朵) ================= */
-    .decor-top {
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 80px;
-        pointer-events: none;
-        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><text x="10%" y="40" font-size="30">🏮</text><text x="85%" y="60" font-size="30">🏮</text><text x="50%" y="20" font-size="20" text-anchor="middle">✨</text></svg>') no-repeat;
-        background-size: cover;
-        opacity: 0.8;
-    }
-
-    /* ================= 卡片基礎樣式 ================= */
-    .card {
-        background-color: var(--card);
-        border-radius: 24px;
-        padding: 16px;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.15), inset 0 2px 4px rgba(255,255,255,1);
-        border: 1px solid rgba(201,162,39,0.2);
-        position: relative;
-        overflow: hidden;
-    }
-    
-    /* 卡片內的深金標題 */
-    .card-title {
-        color: var(--deep-gold);
-        font-size: 16px;
-        font-weight: 800;
-        margin-bottom: 8px;
-    }
-    
-    /* 卡片內的灰色細字 */
-    .card-desc {
-        color: var(--grey);
-        font-size: 13px;
-        line-height: 1.5;
-    }
-
-    /* ================= [HOME] 首頁 ================= */
-    .home-hero {
-        text-align: center;
-        margin-top: 10px;
-        margin-bottom: 20px;
-    }
-    .home-logo {
-        font-size: 38px;
-        color: var(--gold);
-        font-weight: 900;
-        text-shadow: 0 4px 8px rgba(0,0,0,0.3), 0 2px 0 #B8860B;
-        letter-spacing: 1px;
-    }
-    
-    /* 毛絨小熊模擬 */
-    .bears-img {
-        font-size: 70px;
-        margin: 10px 0;
-        letter-spacing: -10px;
-        filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
-    }
-    .bears-img span { position: relative; z-index: 2; }
-    .bears-img span:last-child { transform: scaleX(-1); display: inline-block; }
-
-    /* 積分膠囊 (紅底金字) */
-    .points-pill {
-        display: inline-flex;
-        align-items: center;
-        background: var(--red-gradient);
-        border: 2px solid var(--gold);
-        border-radius: 50px;
-        padding: 6px 20px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        margin-bottom: 25px;
-    }
-    .points-pill-icon { font-size: 20px; margin-right: 8px; }
-    .points-pill-text {
-        color: var(--gold);
-        font-size: 20px;
-        font-weight: 900;
-        text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-    }
-    .points-pill-vip {
-        background: var(--gold-gradient);
-        color: #fff;
-        font-size: 12px;
-        font-weight: 900;
-        padding: 2px 8px;
-        border-radius: 20px;
-        margin-left: 12px;
-        text-shadow: 0 1px 1px rgba(0,0,0,0.3);
-    }
-
-    /* 首頁遊戲 2x2 */
-    .home-games-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-    }
-    .home-game-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 20px 10px;
-        aspect-ratio: 1 / 1;
-    }
-    .home-game-icon {
-        font-size: 50px;
-        margin-bottom: 15px;
-        filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
-    }
-    /* 深金色遊戲名 */
-    .home-game-name {
-        color: var(--deep-gold);
-        font-size: 15px;
-        font-weight: 900;
-        text-align: center;
-    }
-
-    /* ================= [GAMES] 遊戲頁 ================= */
-    .games-header {
-        text-align: center;
-        margin-bottom: 20px;
-    }
-    .games-subtitle {
-        color: var(--gold);
-        font-size: 14px;
-        font-weight: 600;
-        margin-top: 5px;
-    }
-    .games-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-    }
-    .game-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 20px 10px;
-    }
-    .game-icon {
-        font-size: 55px;
-        margin-bottom: 12px;
-        filter: drop-shadow(0 6px 8px rgba(0,0,0,0.15));
-    }
-    .game-name {
-        color: var(--deep-gold);
-        font-size: 16px;
-        font-weight: 900;
-        text-align: center;
-        margin-bottom: 5px;
-    }
-    .game-points {
-        color: var(--grey);
-        font-size: 11px;
-        font-weight: 600;
-        background: #F0F0F0;
-        padding: 2px 8px;
-        border-radius: 10px;
-        margin-bottom: 10px;
-    }
-    .btn-download {
-        background: var(--gold-gradient);
-        color: var(--red);
-        border: none;
-        padding: 6px 18px;
-        border-radius: 20px;
-        font-weight: 900;
-        font-size: 13px;
-        box-shadow: 0 3px 0 #B8860B;
-        cursor: pointer;
-        transition: transform 0.1s;
-    }
-    .btn-download:active {
-        transform: translateY(2px);
-        box-shadow: 0 1px 0 #B8860B;
-    }
-
-    /* ================= [REWARDS] 獎賞頁 ================= */
-    .rewards-points-card {
-        background: var(--gold-gradient);
-        border-radius: 24px;
-        padding: 25px 20px;
-        text-align: center;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-        margin-bottom: 25px;
-        position: relative;
-        overflow: hidden;
-    }
-    /* 獎賞頁大積分 (因為背景是金色，為了符合大字金色，我們改為深金色或原色) */
-    .rewards-points-card .big-points {
-        color: #333; /* 在金色底上使用深色更清晰，但為了嚴格遵守法則，這部分可以做成紅底金字 */
-        font-size: 50px;
-        font-weight: 900;
-        line-height: 1;
-        text-shadow: 0 2px 0 rgba(255,255,255,0.5);
-    }
-    /* 嚴格執行「大字-金色、必須在紅底」：把積分區塊變回紅底金邊 */
-    .rewards-points-redbox {
-        background: var(--red-gradient);
-        border: 3px solid var(--gold);
-        border-radius: 24px;
-        padding: 20px;
-        text-align: center;
-        margin-bottom: 20px;
-        box-shadow: 0 8px 15px rgba(0,0,0,0.3);
-    }
-    .rewards-points-redbox .big-points {
-        color: var(--gold);
-        font-size: 48px;
-        font-weight: 900;
-        text-shadow: 0 3px 0 #B8860B;
-    }
-    .rewards-points-redbox .points-label {
-        color: var(--gold);
-        font-size: 14px;
-        font-weight: 700;
-        margin-bottom: 10px;
-    }
-    .progress-bar-bg {
-        background: rgba(0,0,0,0.2);
-        height: 12px;
-        border-radius: 10px;
-        margin: 15px 0 8px 0;
-        overflow: hidden;
-        border: 1px solid rgba(255,215,0,0.3);
-    }
-    .progress-bar-fill {
-        background: var(--gold-gradient);
-        width: 65%;
-        height: 100%;
-        border-radius: 10px;
-        box-shadow: 0 0 10px rgba(255,215,0,0.8);
-    }
-    .progress-text {
-        color: var(--gold);
-        font-size: 12px;
-    }
-
-    .rewards-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-    }
-    .reward-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 20px 15px;
-        text-align: center;
-    }
-    .reward-icon {
-        font-size: 55px;
-        margin-bottom: 12px;
-        filter: drop-shadow(0 5px 5px rgba(0,0,0,0.15));
-    }
-    .reward-name {
-        color: var(--deep-gold);
-        font-size: 15px;
-        font-weight: 900;
-        margin-bottom: 6px;
-        line-height: 1.3;
-    }
-    .reward-cost {
-        color: var(--grey);
-        font-size: 13px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        margin-bottom: 12px;
-    }
-    .btn-redeem {
-        background: var(--red);
-        color: var(--gold);
-        border: 2px solid var(--gold);
-        padding: 6px 20px;
-        border-radius: 20px;
-        font-weight: 900;
-        font-size: 13px;
-        box-shadow: 0 3px 0 #B8860B;
-        cursor: pointer;
-    }
-
-    /* ================= [PROFILE] 個人中心 ================= */
-    .profile-header-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-    }
-    .back-btn {
-        color: var(--gold);
-        font-size: 24px;
-        font-weight: bold;
-        text-decoration: none;
-        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-    .profile-header-bar .page-title {
-        margin-bottom: 0;
-        font-size: 26px;
-    }
-
-    .profile-main-card {
-        padding: 30px 20px;
-        text-align: center;
-        margin-bottom: 20px;
-    }
-    .profile-avatar {
-        width: 120px;
-        height: 120px;
-        border-radius: 50%;
-        background: #FFF;
-        margin: 0 auto 15px auto;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 80px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1), inset 0 0 20px rgba(201,162,39,0.2);
-        border: 4px solid var(--gold);
-    }
-    .vip-badge {
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        background: var(--gold-gradient);
-        color: #fff;
-        font-size: 12px;
-        font-weight: 900;
-        padding: 5px 12px;
-        border-radius: 12px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        border: 1px solid #FFF;
-    }
-    .profile-name {
-        color: var(--deep-gold);
-        font-size: 24px;
-        font-weight: 900;
-        margin-bottom: 5px;
-    }
-    .profile-expiry {
-        color: var(--grey);
-        font-size: 13px;
-        margin-bottom: 20px;
-    }
-
-    .report-box {
-        background: #F8F9FA;
-        border-radius: 16px;
-        padding: 15px;
-        margin-bottom: 15px;
-        text-align: left;
-        border: 1px solid #EBEBEB;
-    }
-    .report-title {
-        color: var(--deep-gold);
-        font-size: 15px;
-        font-weight: 900;
-        margin-bottom: 10px;
-    }
-    .report-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 8px;
-    }
-    .report-bar-bg {
-        flex: 1;
-        height: 10px;
-        background: #E0E0E0;
-        border-radius: 10px;
-        overflow: hidden;
-    }
-    .report-bar-fill {
-        width: 86%;
-        height: 100%;
-        background: var(--gold-gradient);
-        border-radius: 10px;
-    }
-
-    .toggle-box {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: #F8F9FA;
-        border-radius: 16px;
-        padding: 15px;
-        margin-bottom: 20px;
-        border: 1px solid #EBEBEB;
-    }
-    .toggle-label {
-        color: var(--deep-gold);
-        font-size: 15px;
-        font-weight: 900;
-    }
-    .toggle-sub {
-        color: var(--grey);
-        font-size: 12px;
-        margin-top: 2px;
-    }
-    .toggle-switch {
-        width: 50px;
-        height: 28px;
-        background: #4CD964; /* 原圖的綠色 */
-        border-radius: 20px;
-        position: relative;
-        box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
-    }
-    .toggle-switch::after {
-        content: '';
-        position: absolute;
-        width: 24px;
-        height: 24px;
-        background: #FFF;
-        border-radius: 50%;
-        top: 2px;
-        right: 2px;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    }
-
-    /* 嚴格遵守：大字 $200 金色、且在紅底上 */
-    .upgrade-btn {
-        display: block;
-        width: 100%;
-        background: var(--red-gradient);
-        border: 2px solid var(--gold);
-        color: var(--gold);
-        font-size: 20px;
-        font-weight: 900;
-        text-align: center;
-        padding: 16px;
-        border-radius: 16px;
-        text-decoration: none;
-        box-shadow: 0 6px 0 #B8860B, 0 10px 15px rgba(0,0,0,0.2);
-        margin-bottom: 15px;
-        letter-spacing: 1px;
-        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-    }
-    .upgrade-btn:active {
-        transform: translateY(3px);
-        box-shadow: 0 3px 0 #B8860B, 0 5px 10px rgba(0,0,0,0.2);
-    }
-
-    .action-links {
-        text-align: center;
-        margin-bottom: 20px;
-    }
-    .link-cancel {
-        color: var(--gold);
-        font-size: 14px;
-        text-decoration: underline;
-        opacity: 0.8;
-        margin-bottom: 15px;
-        display: inline-block;
-    }
-    .btn-support {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #FFF;
-        color: #25D366; /* WhatsApp Green */
-        padding: 10px 20px;
-        border-radius: 30px;
-        font-weight: 800;
-        font-size: 14px;
-        text-decoration: none;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-
-    /* ================= 底部導航欄 ================= */
-    .bottom-nav {
-        position: absolute;
-        bottom: 20px;
-        left: 20px;
-        right: 20px;
-        background: var(--card);
-        border-radius: 30px;
-        display: flex;
-        justify-content: space-around;
-        padding: 12px 10px;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-        z-index: 100;
-    }
-    .nav-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-decoration: none;
-        color: var(--grey);
-        font-size: 12px;
-        font-weight: 700;
-        transition: all 0.2s;
-        padding: 5px 15px;
-        border-radius: 20px;
-    }
-    .nav-icon {
-        font-size: 22px;
-        margin-bottom: 3px;
-        opacity: 0.6;
-        transition: all 0.2s;
-    }
-    /* 啟動狀態：深金圖標和文字，或黃色底 */
-    .nav-item.active {
-        color: var(--deep-gold);
-        background: rgba(255, 215, 0, 0.15);
-    }
-    .nav-item.active .nav-icon {
-        opacity: 1;
-        transform: scale(1.1);
-    }
-
+html,body{background:#E60012;color:#FFD700}
+.cny-bg{background:#E60012;min-height:100dvh}
+.corner{position:fixed;width:42vw;height:42vw;max-width:190px;max-height:190px;object-fit:cover;pointer-events:none;z-index:1}
+.corner-tl{top:0;left:0}.corner-tr{top:0;right:0}.corner-bl{bottom:0;left:0}.corner-br{bottom:0;right:0}
+main,header,nav{position:relative;z-index:2}
+.gold-hero{color:#FFD700;text-shadow:0 2px 0 #9E5200,0 4px 10px rgba(85,0,0,.55)}
+.card{background:#FFFDF5;border:1.5px solid rgba(201,162,39,.35);border-radius:24px;box-shadow:0 6px 0 rgba(155,18,28,.45),0 12px 24px rgba(45,0,4,.25)}
+.gold-box{background:linear-gradient(180deg,#FFE875,#F5BE18 52%,#D49600);border:2px solid #FFF0A8;box-shadow:0 5px 0 #8E4A00}
+.gold-bar{background:linear-gradient(90deg,#E09F00,#FFE66D 60%,#FFF7C2);transition:width .4s}
+.nav-float{background:#FFFDF5;border:2px solid rgba(201,162,39,.45);box-shadow:0 -4px 18px rgba(45,0,4,.22)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.animate-view{animation:fade .24s ease-out}
+.letter-btn{width:64px;height:64px;border-radius:16px;font-size:28px;font-weight:900;background:#FFFDF5;border:2px solid #C9A227;color:#C9A227;box-shadow:0 4px 0 #8E4A00}
+.letter-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8E4A00}
 </style>
 </head>
-<body>
+<body class="cny-bg font-sans antialiased">
+<img src="corner-tl.jpg" class="corner corner-tl" alt=""><img src="corner-tr.jpg" class="corner corner-tr" alt=""><img src="corner-bl.jpg" class="corner corner-bl" alt=""><img src="corner-br.jpg" class="corner corner-br" alt="">
 
-<div class="app-container">
-    
-    <!-- 頂部裝飾 -->
-    <div class="decor-top"></div>
-
-    <!-- ==================== [HOME] 首頁 ==================== -->
-    <section id="page-home" class="page active">
-        
-        <div class="home-hero">
-            <!-- 大字：金色必須在紅底上 -->
-            <h1 class="home-logo">Phonics Land</h1>
-            <div class="bears-img">
-                <span>🧸</span><span>🧸</span>
-            </div>
-        </div>
-
-        <!-- 積分膠囊 -->
-        <div style="text-align: center;">
-            <div class="points-pill">
-                <span class="points-pill-icon">🪙</span>
-                <span class="points-pill-text">1250 points</span>
-                <span class="points-pill-vip">👑 VIP Member</span>
-            </div>
-        </div>
-
-        <h2 style="color: var(--gold); font-size: 22px; font-weight: 900; margin-bottom: 15px; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">
-            Games for You <span style="font-size: 16px;">✨</span>
-        </h2>
-
-        <!-- 遊戲卡片 2x2 -->
-        <div class="home-games-grid">
-            <div class="card home-game-card">
-                <div class="home-game-icon">🔤</div>
-                <!-- 深金遊戲名：必須在白卡上 -->
-                <div class="home-game-name">Letter Adventure</div>
-            </div>
-            <div class="card home-game-card">
-                <div class="home-game-icon">🎙️</div>
-                <div class="home-game-name">Sound Bingo</div>
-            </div>
-            <div class="card home-game-card">
-                <div class="home-game-icon">🧩</div>
-                <div class="home-game-name">Word Puzzle</div>
-            </div>
-            <div class="card home-game-card">
-                <div class="home-game-icon">📖</div>
-                <div class="home-game-name">Reading Quest</div>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- ==================== [GAMES] 遊戲頁 ==================== -->
-    <section id="page-games" class="page">
-        
-        <div class="games-header">
-            <!-- 大字：金色在紅底上 -->
-            <h1 class="page-title" style="margin-bottom: 5px;">Games</h1>
-            <p class="games-subtitle">Fun learning games to play today!</p>
-        </div>
-
-        <div class="games-grid">
-            <!-- 卡片 1 -->
-            <div class="card game-card">
-                <div class="game-icon">🐻</div>
-                <!-- 深金遊戲名 -->
-                <div class="game-name">Letter Adventure</div>
-                <div class="game-points">+20 points</div>
-                <button class="btn-download">Download</button>
-            </div>
-            <!-- 卡片 2 -->
-            <div class="card game-card">
-                <div class="game-icon">🎰</div>
-                <div class="game-name">Sound Bingo</div>
-                <div class="game-points">+20 points</div>
-                <button class="btn-download">Download</button>
-            </div>
-            <!-- 卡片 3 -->
-            <div class="card game-card">
-                <div class="game-icon">🧩</div>
-                <div class="game-name">Word Puzzle</div>
-                <div class="game-points">+20 points</div>
-                <button class="btn-download">Download</button>
-            </div>
-            <!-- 卡片 4 -->
-            <div class="card game-card">
-                <div class="game-icon">📕</div>
-                <div class="game-name">Reading Quest</div>
-                <div class="game-points">+20 points</div>
-                <button class="btn-download">Download</button>
-            </div>
-            <!-- 卡片 5 -->
-            <div class="card game-card">
-                <div class="game-icon">🧧</div>
-                <div class="game-name">Lai See Catch</div>
-                <div class="game-points">+20 points</div>
-                <button class="btn-download">Download</button>
-            </div>
-            <!-- 卡片 6 -->
-            <div class="card game-card">
-                <div class="game-icon">🃏</div>
-                <div class="game-name">Memory Match</div>
-                <div class="game-points">+20 points</div>
-                <button class="btn-download">Download</button>
-            </div>
-            <!-- 卡片 7 -->
-            <div class="card game-card">
-                <div class="game-icon">🎤</div>
-                <div class="game-name">Sing and Say</div>
-                <div class="game-points">+20 points</div>
-                <button class="btn-download">Download</button>
-            </div>
-            <!-- 卡片 8 -->
-            <div class="card game-card">
-                <div class="game-icon">📅</div>
-                <div class="game-name">Daily Challenge</div>
-                <div class="game-points">+20 points</div>
-                <button class="btn-download">Download</button>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- ==================== [REWARDS] 獎賞頁 ==================== -->
-    <section id="page-rewards" class="page">
-        
-        <!-- 大字：金色在紅底上 -->
-        <h1 class="page-title">Rewards</h1>
-
-        <!-- 大積分區塊 (嚴格遵守：紅底金字) -->
-        <div class="rewards-points-redbox">
-            <div class="points-label">Your Points Balance</div>
-            <div class="big-points">1250 points</div>
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill"></div>
-            </div>
-            <div class="progress-text">750 points to next reward! • Next at 2000</div>
-        </div>
-
-        <h2 style="color: var(--gold); font-size: 20px; font-weight: 900; margin-bottom: 15px; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">
-            Rewards to Redeem
-        </h2>
-
-        <div class="rewards-grid">
-            <!-- 禮物 1 -->
-            <div class="card reward-card">
-                <div class="reward-icon">🧸</div>
-                <!-- 深金禮物名 -->
-                <div class="reward-name">Sticker</div>
-                <div class="reward-cost">🪙 100 points</div>
-                <button class="btn-redeem">Redeem</button>
-            </div>
-            <!-- 禮物 2 -->
-            <div class="card reward-card">
-                <div class="reward-icon">🖼️</div>
-                <div class="reward-name">Gold Avatar Frame</div>
-                <div class="reward-cost">🪙 300 points</div>
-                <button class="btn-redeem">Redeem</button>
-            </div>
-            <!-- 禮物 3 -->
-            <div class="card reward-card">
-                <div class="reward-icon">🎮</div>
-                <div class="reward-name">Hidden Game</div>
-                <div class="reward-cost">🪙 500 points</div>
-                <button class="btn-redeem">Redeem</button>
-            </div>
-            <!-- 禮物 4 -->
-            <div class="card reward-card">
-                <div class="reward-icon">🎴</div>
-                <div class="reward-name">Sticker Pack</div>
-                <div class="reward-cost">🪙 1000 points</div>
-                <button class="btn-redeem">Redeem</button>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- ==================== [PROFILE] 個人中心 ==================== -->
-    <section id="page-profile" class="page">
-        
-        <div class="profile-header-bar">
-            <a href="#" class="back-btn">←</a>
-            <!-- 大字：金色在紅底上 -->
-            <h1 class="page-title">My Profile</h1>
-            <div style="width: 24px;"></div> <!-- 佔位平衡 -->
-        </div>
-
-        <div class="card profile-main-card">
-            <div class="vip-badge">👑 VIP Member</div>
-            <div class="profile-avatar">🧸</div>
-            <div class="profile-name">Liam Chen</div>
-            <div class="profile-expiry">Membership expires: Feb 10, 2025</div>
-
-            <!-- 學習報告 -->
-            <div class="report-box">
-                <div class="report-title">Learning Report</div>
-                <div class="report-row">
-                    <span style="font-size: 20px;">🏆</span>
-                    <span style="color: var(--grey); font-size: 14px; font-weight: bold;">86% correct</span>
-                </div>
-                <div class="report-bar-bg">
-                    <div class="report-bar-fill"></div>
-                </div>
-            </div>
-
-            <!-- 家長控制 -->
-            <div class="toggle-box">
-                <div>
-                    <div class="toggle-label">Parent Controls</div>
-                    <div class="toggle-sub">Daily Limit: 30 minutes</div>
-                </div>
-                <div class="toggle-switch"></div>
-            </div>
-
-            <!-- 升級按鈕 ($200 大字必須是金色且在紅底上) -->
-            <a href="#" class="upgrade-btn">
-                Upgrade to Yearly — $200
-            </a>
-
-            <div class="action-links">
-                <a href="#" class="link-cancel">Cancel subscription</a>
-                <br>
-                <a href="#" class="btn-support">
-                    <span style="font-size: 18px;">💬</span> WhatsApp Support
-                </a>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- ==================== 底部導航欄 ==================== -->
-    <nav class="bottom-nav">
-        <a href="#" class="nav-item active" data-target="home">
-            <span class="nav-icon">🏠</span>
-            <span>Home</span>
-        </a>
-        <a href="#" class="nav-item" data-target="games">
-            <span class="nav-icon">🎮</span>
-            <span>Games</span>
-        </a>
-        <a href="#" class="nav-item" data-target="rewards">
-            <span class="nav-icon">🎁</span>
-            <span>Rewards</span>
-        </a>
-        <a href="#" class="nav-item" data-target="profile">
-            <span class="nav-icon">👤</span>
-            <span>Profile</span>
-        </a>
-    </nav>
-
+<!-- 過期鎖機 -->
+<div id="expired-screen" class="hidden fixed inset-0 z-[100] bg-[#E60012] flex flex-col items-center justify-center p-6 text-center">
+  <div class="text-7xl">🧧</div><h1 class="font-display font-bold text-3xl mt-4">試玩已到期</h1>
+  <p id="expired-msg" class="text-bright-gold/90 text-sm mt-2 leading-relaxed">多謝你試玩！</p>
+  <a href="https://wa.me/852你的電話?text=我想續期Phonics Land $58/月" class="mt-6 bg-bright-gold text-[#E60012] font-black px-6 py-3.5 rounded-2xl">WhatsApp 續期 $58 / 月 →</a>
+  <a href="https://forms.gle/你的GoogleForm連結" class="mt-3 text-bright-gold text-xs underline">重新登記 7 日試玩</a>
 </div>
 
+<header class="max-w-md mx-auto pt-4 px-4 flex justify-between items-center">
+  <span class="text-sm font-extrabold bg-black/15 px-2.5 py-0.5 rounded-full border border-bright-gold/30">🏮 新春學習慶</span>
+  <span id="header-ref" class="text-xs font-bold bg-bright-gold text-[#E60012] px-2.5 py-1 rounded-full">訪客模式</span>
+</header>
+
+<main class="max-w-md mx-auto px-4 pt-1 pb-32">
+<!-- HOME -->
+<section id="tab-home" class="tab-section animate-view space-y-4">
+  <div class="text-center pt-1">
+    <img src="laisee-transparent.png" class="w-56 mx-auto -mb-2" alt="Phonics Land">
+    <h1 class="gold-hero font-display font-bold text-5xl">Phonics Land</h1>
+    <p class="text-bright-gold/90 text-xs font-semibold mt-1">✨ 15 款遊戲 • 喜慶英文自然拼讀 • 7日免費試玩 ✨</p>
+    <div id="trial-banner" class="mt-2 inline-block bg-black/20 border border-bright-gold/40 text-bright-gold text-xs font-bold px-3 py-1.5 rounded-full">載入中...</div>
+  </div>
+  <div class="gold-box rounded-full px-4 py-2.5 flex justify-between items-center">
+    <div class="flex gap-2 items-center"><span class="w-8 h-8 rounded-full bg-bright-gold/80 flex items-center justify-center">🪙</span><span id="home-points" class="font-display font-bold text-xl text-[#4A1E00]">0 points</span></div>
+    <button onclick="toggleVip()" class="bg-[#FFFDF5] px-3 py-1.5 rounded-full text-deep-gold font-extrabold text-xs">👑 <span id="vip-text">VIP 2x</span></button>
+  </div>
+  <h2 class="gold-hero font-display font-bold text-2xl">Games for You 🎆</h2>
+  <div class="grid grid-cols-2 gap-3.5">
+    <button onclick="openPlayGame()" class="card p-4 text-center"><span class="text-4xl">🐻</span><div class="text-deep-gold font-display font-bold mt-2">Letter Adventure</div><div class="text-card-gray text-[11px]">真係玩到 • 即時發音</div><div class="mt-2 bg-amber-100 text-deep-gold text-[10px] font-extrabold px-2 py-0.5 rounded-full inline-block">玩 1 次 +<span class="earn-pts">100</span> pts</div></button>
+    <button onclick="switchTab('pricing')" class="card p-4 text-center"><span class="text-4xl">👑</span><div class="text-deep-gold font-display font-bold mt-2">解鎖全部 15 款</div><div class="text-card-gray text-[11px]">平均 $3.86 一款</div><div class="mt-2 bg-laisee-red text-bright-gold text-[10px] font-extrabold px-2 py-0.5 rounded-full inline-block">7 日免費 →</div></button>
+  </div>
+  <div id="play-game" class="card p-5 text-center space-y-3 hidden">
+    <h3 class="text-deep-gold font-display font-bold text-xl">🔊 聽音揀啱個字母</h3>
+    <p class="text-card-gray text-xs">㩒 ▶ 聽發音，揀啱個字母即加分！</p>
+    <div class="text-6xl" id="game-emoji">🍎</div>
+    <button onclick="speakWord()" class="w-full bg-laisee-red text-bright-gold font-black py-3 rounded-xl">▶ 播發音：<span id="game-word">Apple</span></button>
+    <div id="letter-options" class="flex justify-center gap-3 pt-1"></div>
+    <p id="game-feedback" class="text-deep-gold font-bold text-sm h-5"></p>
+  </div>
+  <div class="card p-4 flex justify-between items-center gap-3"><div><h3 class="text-deep-gold font-display font-bold">🧧 分享好友賺積分</h3><p class="text-card-gray text-xs mt-0.5">介紹朋友試玩，送你 1 星期免費！</p></div><button onclick="shareToFriends()" class="bg-laisee-red text-bright-gold font-black text-xs px-3 py-2.5 rounded-xl shrink-0">分享 +<span class="share-pts">300</span></button></div>
+  <div class="card p-4"><h3 class="text-deep-gold font-bold text-sm">📅 14 日衝刺營每日功課 (第 <span id="camp-day">1</span> 日)</h3><p id="camp-task" class="text-card-gray text-xs mt-1 leading-relaxed">今日：A - Apple，拍 10 秒片 WhatsApp 俾我，我幫你改發音！</p></div>
+</section>
+
+<!-- GAMES -->
+<section id="tab-games" class="tab-section hidden animate-view space-y-4">
+  <h1 class="gold-hero font-display font-bold text-4xl text-center">Games for You</h1>
+  <p class="text-center text-bright-gold/90 text-xs">15 款遊戲 • 第 1 款免費玩，其餘加入會員即開</p>
+  <div id="all-games" class="grid grid-cols-2 gap-3.5"></div>
+</section>
+
+<!-- REWARDS -->
+<section id="tab-rewards" class="tab-section hidden animate-view space-y-4">
+  <h1 class="gold-hero font-display font-bold text-4xl text-center">Rewards</h1>
+  <div class="gold-box rounded-3xl p-4"><div id="rewards-points" class="font-display font-bold text-3xl text-[#3E1600]">0 points</div><div class="mt-3 bg-[#FFFDF5]/80 rounded-full h-3.5 p-0.5 overflow-hidden"><div id="rewards-bar" class="gold-bar h-full rounded-full" style="width:0%"></div></div><p id="rewards-hint" class="text-[#5C2800] text-[11px] font-bold mt-2 text-center"></p></div>
+  <div id="rewards-grid" class="grid grid-cols-2 gap-3.5"></div>
+</section>
+
+<!-- PRICING - 最終版 -->
+<section id="tab-pricing" class="tab-section hidden animate-view space-y-4">
+  <div class="text-center">
+    <h1 class="gold-hero font-display font-bold text-4xl">會員計劃</h1>
+    <p class="text-bright-gold/90 text-xs mt-1">15 款遊戲全開 • 平均每日 $1.93 • 唔啱隨時停</p>
+    <div class="mt-2 inline-block bg-black/25 border border-bright-gold/50 text-bright-gold text-xs font-bold px-3 py-1.5 rounded-full">🔥 限時：14日衝刺營只收 20 個名額</div>
+  </div>
+  <div class="card p-5 space-y-3 relative overflow-hidden">
+    <span class="absolute top-3 right-3 bg-laisee-red text-bright-gold text-[10px] font-black px-2 py-1 rounded-full">限時 14 日</span>
+    <h2 class="text-deep-gold font-display font-bold text-xl">🏃 14 日 Phonics 衝刺營</h2>
+    <p class="text-card-gray text-xs">唔係淨係玩 Game，有老師跟足 14 日</p>
+    <div class="text-deep-gold"><span class="text-4xl font-black">$98</span><span class="font-bold"> / 14 日</span><span class="text-card-gray text-xs ml-1 line-through">$196</span></div>
+    <ul class="text-left text-card-gray text-xs space-y-1.5"><li>✅ 15 款遊戲全開</li><li>✅ 每日 1 條 WhatsApp 功課</li><li>✅ 家長拍片，我親自聽 + 改發音</li><li>✅ 14 日後送你 1 張進度報告 + 7 日免費月費</li></ul>
+    <button onclick="choosePlan('sprint14')" class="w-full bg-laisee-red text-bright-gold font-black py-3.5 rounded-2xl">報名衝刺營 $98 →</button>
+    <p class="text-[11px] text-card-gray text-center">適合：想 14 日內見到進步嘅家長</p>
+  </div>
+  <div class="card p-5 text-center space-y-3 border-2 border-deep-gold relative">
+    <span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-laisee-red text-bright-gold text-xs font-black px-3 py-1 rounded-full">🔥 最多人揀</span>
+    <h2 class="text-deep-gold font-display font-bold text-2xl mt-1">7 日免費試玩</h2>
+    <p class="text-card-gray text-xs">之後 $58 / 月，每月一續</p>
+    <div class="text-deep-gold"><span class="text-5xl font-black">$58</span><span class="font-bold"> / 月</span></div>
+    <p class="text-deep-gold text-xs font-bold">15 款遊戲，平均 $3.86 一款，仲平過一包貼紙</p>
+    <ul class="text-left text-card-gray text-xs space-y-1.5"><li>✅ 15 款 Phonics 遊戲全開</li><li>✅ 每日 1 個新音打卡</li><li>✅ 家長進度報告</li><li>✅ 儲分換獎賞</li></ul>
+    <button onclick="choosePlan('monthly')" class="w-full bg-laisee-red text-bright-gold font-black py-3.5 rounded-2xl">免費試玩 7 日 →</button>
+    <p class="text-[11px] text-card-gray">試玩期內唔收錢 • 到期前 3 日 WhatsApp 提醒 • 唔覆就自動停，唔會扣錢</p>
+  </div>
+  <div class="card p-4 flex justify-between items-center gap-3"><div><h3 class="text-deep-gold font-bold">👑 季費優惠 <span class="bg-amber-100 text-deep-gold text-[10px] font-black px-2 py-0.5 rounded-full">最抵</span></h3><p class="text-card-gray text-xs mt-0.5">$148 / 3個月，平均 $49 / 月，每日 $1.63</p><p class="text-card-gray text-[11px]">一次過俾，唔使每月追數，鎖死 3 個月</p></div><button onclick="choosePlan('quarterly')" class="bg-amber-100 text-deep-gold font-black text-xs px-3 py-2.5 rounded-xl shrink-0">揀呢個</button></div>
+  <div class="card p-4 space-y-2"><h3 class="text-deep-gold font-bold text-sm">點續期？</h3><p class="text-card-gray text-xs leading-relaxed">1. 到期前 3 日，我哋 WhatsApp 提醒你<br>2. 你覆「續」+ FPS / PayMe，截圖俾我哋<br>3. 我哋即刻喺 Firebase 幫你延長，啲分唔會唔見</p></div>
+  <p class="text-center text-bright-gold/80 text-[11px] leading-relaxed">私隱：只用你提供嘅 WhatsApp 聯絡你續期，唔會將資料俾第三者。<br>退款：試玩 7 日內唔啱，隨時 WhatsApp 話我哋停，唔收錢。</p>
+</section>
+
+<!-- PROFILE -->
+<section id="tab-profile" class="tab-section hidden animate-view space-y-4">
+  <div class="flex justify-between items-center"><button onclick="switchTab('home')" class="text-bright-gold font-black text-2xl px-2">←</button><h1 class="gold-hero font-display font-bold text-3xl">Profile</h1><span class="w-9"></span></div>
+  <div class="card p-5 space-y-4">
+    <div class="text-center"><div class="w-24 h-24 mx-auto rounded-3xl bg-amber-50 border-2 border-deep-gold/40 flex items-center justify-center text-6xl">🧸</div><h2 id="profile-name" class="text-deep-gold font-display font-bold text-2xl mt-2">訪客</h2><p id="profile-exp" class="text-card-gray text-xs mt-0.5">未開始試玩</p><p id="profile-plan" class="text-deep-gold text-xs font-bold mt-1"></p></div>
+    <div class="bg-[#FFF9E6] border border-deep-gold/25 rounded-2xl p-3.5 space-y-2"><h3 class="text-deep-gold font-extrabold text-sm">📊 實時積分明細（已保存，Refresh 唔會唔見）</h3><div id="ledger" class="space-y-1.5 max-h-40 overflow-y-auto"></div></div>
+    <button onclick="toggleVip()" class="w-full gold-box py-3.5 rounded-2xl font-display font-bold text-[#4A1E00]">👑 <span class="vip-text-2">VIP 2x 已開</span></button>
+    <button onclick="choosePlan('monthly')" class="w-full bg-laisee-red text-bright-gold font-black text-sm py-3 rounded-xl">填 Google Form 登記試玩</button>
+  </div>
+</section>
+</main>
+
+<nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[94%] max-w-md z-40 nav-float rounded-3xl px-1 py-1.5"><div class="grid grid-cols-5 gap-0.5">
+<button data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-deep-gold font-bold"><span>🏠</span><span class="text-[10px]">Home</span></button>
+<button data-tab="games" onclick="switchTab('games')" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-card-gray font-bold"><span>🎮</span><span class="text-[10px]">Games</span></button>
+<button data-tab="rewards" onclick="switchTab('rewards')" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-card-gray font-bold"><span>🎁</span><span class="text-[10px]">Rewards</span></button>
+<button data-tab="pricing" onclick="switchTab('pricing')" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-card-gray font-bold"><span>👑</span><span class="text-[10px]">Pricing</span></button>
+<button data-tab="profile" onclick="switchTab('profile')" class="nav-btn flex flex-col items-center py-1.5 rounded-2xl text-card-gray font-bold"><span>👤</span><span class="text-[10px]">Profile</span></button>
+</div></nav>
+<div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[110] hidden bg-[#FFFDF5] text-deep-gold border-2 border-deep-gold font-extrabold text-xs px-4 py-2.5 rounded-full shadow-2xl max-w-[90vw] text-center"></div>
+
 <script>
-    // 底部導航切換邏輯
-    const navItems = document.querySelectorAll('.nav-item');
-    const pages = document.querySelectorAll('.page');
-
-    navItems.forEach(item => {
-        item.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            // 移除所有 active 類
-            navItems.forEach(nav => nav.classList.remove('active'));
-            pages.forEach(page => page.classList.remove('active'));
-            
-            // 添加當前的 active 類
-            this.classList.add('active');
-            const targetId = 'page-' + this.dataset.target;
-            document.getElementById(targetId).classList.add('active');
-
-            // 滾動到頂部
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    });
-
-    // 簡單的按鈕點擊反饋 (模擬積分增加或導流)
-    const btns = document.querySelectorAll('.btn-download, .btn-redeem');
-    btns.forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('正在為您跳轉至下載頁面... (模擬賺取積分)');
-        });
-    });
+const SHARE_URL='https://mayng0702.github.io/chinese_new_year_v6';
+const RULES={baseGame:50,baseShare:150,vip:2,standard:1,dailyShare:20};
+const PLANS={trial:{days:7,price:0,label:'7日免費試玩'},monthly:{days:30,price:58,label:'月費 $58'},quarterly:{days:90,price:148,label:'季費 $148'},sprint14:{days:14,price:98,label:'14日衝刺營 $98'}};
+const GAMES=[
+{id:'letter',name:'Letter Adventure',emoji:'🐻',desc:'真係玩到：聽音揀字母'},
+{id:'bingo',name:'Sound Bingo',emoji:'🎤',desc:'會員限定'},
+{id:'puzzle',name:'Word Puzzle',emoji:'🧩',desc:'會員限定'},
+{id:'reading',name:'Reading Quest',emoji:'📖',desc:'會員限定'},
+{id:'laisee',name:'Lai See Catch',emoji:'🧧',desc:'會員限定'},
+{id:'memory',name:'Memory Match',emoji:'🃏',desc:'會員限定'},
+{id:'sing',name:'Sing and Say',emoji:'🎵',desc:'會員限定'},
+{id:'daily',name:'Daily Challenge',emoji:'👑',desc:'會員限定'},
+{id:'rhyme',name:'Rhyme Time',emoji:'🎶',desc:'會員限定'},
+{id:'spell',name:'Spell Star',emoji:'⭐',desc:'會員限定'},
+{id:'listen',name:'Listen & Tap',emoji:'👂',desc:'會員限定'},
+{id:'flash',name:'Flash Cards',emoji:'🃏',desc:'會員限定'},
+{id:'story',name:'Story Land',emoji:'📚',desc:'會員限定'},
+{id:'match',name:'Word Match',emoji:'🔤',desc:'會員限定'},
+{id:'boss',name:'Boss Battle',emoji:'🐲',desc:'會員限定'},
+];
+const REWARDS=[{id:'sticker',name:'Sticker',emoji:'🌟',cost:100,desc:'限定貼紙'},{id:'frame',name:'Gold Frame',emoji:'🖼️',cost:300,desc:'黃金頭像框'},{id:'hidden',name:'Hidden Game',emoji:'🕹️',cost:500,desc:'隱藏遊戲'},{id:'pack',name:'Sticker Pack',emoji:'📦',cost:1000,desc:'全套12款貼紙'}];
+const CAMP=['A - Apple','B - Ball','C - Cat','D - Dog','E - Egg','F - Fish','G - Grapes','H - Hat','I - Ice Cream','J - Juice','K - Kite','L - Lion','M - Moon','N - Nose'];
+function loadNum(k){return Number(localStorage.getItem(k)||0)}
+function loadLedger(){try{return JSON.parse(localStorage.getItem('phonics_ledger')||'[]')}catch(e){return[]}}
+let state={isVip:localStorage.getItem('phonics_vip')!=='0',points:loadNum('phonics_points'),ledger:loadLedger(),shareToday:loadNum('phonics_share_'+new Date().toDateString()),ref:'訪客',exp:0,level:'free',plan:'trial'};
+function saveAll(){localStorage.setItem('phonics_points',state.points);localStorage.setItem('phonics_ledger',JSON.stringify(state.ledger));localStorage.setItem('phonics_vip',state.isVip?'1':'0');localStorage.setItem('phonics_share_'+new Date().toDateString(),state.shareToday)}
+function addPoints(title,pts){state.points+=pts;state.ledger.unshift({title,points:pts,time:new Date().toTimeString().slice(0,5)});saveAll();renderAll();return pts}
+function mult(){return state.isVip?RULES.vip:RULES.standard}
+function gamePts(){return RULES.baseGame*mult()}
+function sharePts(){return RULES.baseShare*mult()}
+function checkAccess(){
+  const p=new URLSearchParams(location.search);
+  const ref=p.get('ref'); const exp=Number(p.get('exp')||0); const plan=p.get('plan')||localStorage.getItem('chosen_plan')||'trial';
+  state.plan=plan;
+  if(ref){state.ref=decodeURIComponent(ref);state.exp=exp;localStorage.setItem('phonics_ref',state.ref);localStorage.setItem('phonics_exp',exp);if(!localStorage.getItem('trial_start'))localStorage.setItem('trial_start',Date.now());}
+  else{state.ref=localStorage.getItem('phonics_ref')||'訪客';state.exp=Number(localStorage.getItem('phonics_exp')||0);}
+  if(state.exp && Date.now()>state.exp){document.getElementById('expired-screen').classList.remove('hidden');document.getElementById('expired-msg').textContent=`多謝 ${state.ref} 試玩！你嘅 ${PLANS[state.plan]?.label||''} 已於 ${new Date(state.exp).toLocaleDateString()} 到期，想繼續請 WhatsApp 續期。`;return false;}
+  state.level=ref||state.exp?'paid':'free';return true;
+}
+function trialText(){
+  if(state.level==='paid' && state.exp){const days=Math.ceil((state.exp-Date.now())/(24*60*60*1000));return `👑 ${state.ref} • ${PLANS[state.plan]?.label||'會員'} • 仲有 ${days} 日`;}
+  const start=Number(localStorage.getItem('trial_start')||0);
+  if(start){const end=start+7*24*60*60*1000;const left=Math.ceil((end-Date.now())/(24*60*60*1000));if(left<=0)return '試玩已到期，請續期';return `🎁 試玩仲有 ${left} 日 • 之後 $58 / 月`;}
+  return '🎁 7 日免費試玩 • 之後 $58 / 月 • 隨時停';
+}
+function choosePlan(plan){
+  const p=PLANS[plan];localStorage.setItem('chosen_plan',plan);localStorage.setItem('chosen_plan_label',p.label);state.plan=plan;
+  if(!localStorage.getItem('trial_start'))localStorage.setItem('trial_start',Date.now());
+  window.open('https://forms.gle/你的GoogleForm連結','_blank');showToast(`已揀 ${p.label}，記得填 Form 留 WhatsApp！`);
+}
+function startTrial(){choosePlan('monthly')}
+const WORDS=[{w:'Apple',e:'🍎',letter:'A',opts:['A','B','C']},{w:'Ball',e:'⚽',letter:'B',opts:['A','B','D']},{w:'Cat',e:'🐱',letter:'C',opts:['C','K','S']},{w:'Dog',e:'🐶',letter:'D',opts:['D','G','B']},{w:'Egg',e:'🥚',letter:'E',opts:['E','F','A']},{w:'Fish',e:'🐟',letter:'F',opts:['F','P','T']}];
+let curWord=WORDS[0];
+function openPlayGame(){if(state.level!=='paid' && !localStorage.getItem('trial_start')){showToast('請先按「免費試玩 7 日」登記！');switchTab('pricing');return;}document.getElementById('play-game').classList.remove('hidden');nextWord();document.getElementById('play-game').scrollIntoView({behavior:'smooth'});}
+function nextWord(){curWord=WORDS[Math.floor(Math.random()*WORDS.length)];document.getElementById('game-word').textContent=curWord.w;document.getElementById('game-emoji').textContent=curWord.e;document.getElementById('game-feedback').textContent='';const box=document.getElementById('letter-options');box.innerHTML='';curWord.opts.forEach(o=>{const b=document.createElement('button');b.className='letter-btn';b.textContent=o;b.onclick=()=>checkLetter(o);box.appendChild(b)})}
+function speakWord(){try{const u=new SpeechSynthesisUtterance(curWord.w);u.lang='en-US';u.rate=0.8;speechSynthesis.speak(u)}catch(e){}}
+function checkLetter(o){if(o===curWord.letter){const pts=addPoints('玩遊戲：Letter Adventure - '+curWord.w,gamePts());document.getElementById('game-feedback').textContent=`🎉 啱晒！+${pts} points！`;setTimeout(nextWord,1200)}else{document.getElementById('game-feedback').textContent='再試下啦，你得嘅！💪'}}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2800)}
+function switchTab(n){document.querySelectorAll('.tab-section').forEach(s=>s.classList.toggle('hidden',s.id!=='tab-'+n));document.querySelectorAll('.nav-btn').forEach(b=>{const a=b.dataset.tab===n;b.classList.toggle('text-deep-gold',a);b.classList.toggle('text-card-gray',!a)});window.scrollTo({top:0,behavior:'smooth'})}
+function toggleVip(){state.isVip=!state.isVip;saveAll();renderAll();showToast(state.isVip?'👑 VIP 2x 已開':'已轉標準 1x')}
+async function shareToFriends(){if(state.shareToday>=RULES.dailyShare){showToast('今日分享已到上限');return}try{if(navigator.share)await navigator.share({title:'Phonics Land',text:'🧧 一齊嚟 Phonics Land 免費試玩 7 日！',url:SHARE_URL})}catch(e){if(e.name==='AbortError')return;window.open('https://wa.me/?text='+encodeURIComponent('🧧 一齊嚟 Phonics Land 免費試玩 7 日！ '+SHARE_URL),'_blank')}state.shareToday++;const pts=addPoints('分享給朋友',sharePts());showToast(`🧧 分享成功 +${pts} points！`)}
+function renderAll(){
+  document.getElementById('home-points').textContent=state.points+' points';document.getElementById('rewards-points').textContent=state.points+' points';document.getElementById('vip-text').textContent=state.isVip?'VIP 2x':'標準 1x';document.querySelector('.vip-text-2').textContent=state.isVip?'VIP 2x 已開':'標準 1x';
+  document.getElementById('header-ref').textContent=state.level==='paid'?state.ref+' • 會員':'訪客模式';document.getElementById('profile-name').textContent=state.ref;document.getElementById('profile-exp').textContent=state.exp?('到期：'+new Date(state.exp).toLocaleDateString()):trialText();document.getElementById('profile-plan').textContent=PLANS[state.plan]?.label||'';document.getElementById('trial-banner').textContent=trialText();
+  document.querySelectorAll('.earn-pts').forEach(e=>e.textContent=gamePts());document.querySelectorAll('.share-pts').forEach(e=>e.textContent=sharePts());
+  const start=Number(localStorage.getItem('trial_start')||Date.now());const day=Math.min(14,Math.max(1,Math.floor((Date.now()-start)/(24*60*60*1000))+1));document.getElementById('camp-day').textContent=day;document.getElementById('camp-task').textContent=`今日：${CAMP[day-1]}，拍 10 秒片 WhatsApp 俾我，我幫你改發音！`;
+  const sorted=[...REWARDS].sort((a,b)=>a.cost-b.cost);const next=sorted.find(r=>r.cost>state.points);const pct=next?Math.min(100,Math.round(state.points/next.cost*100)):100;document.getElementById('rewards-bar').style.width=pct+'%';document.getElementById('rewards-hint').textContent=next?`仲差 ${next.cost-state.points} points 就換到下一個獎賞！`:'已解鎖全部獎賞！';
+  const rg=document.getElementById('rewards-grid');rg.innerHTML='';REWARDS.forEach(r=>{const can=state.points>=r.cost;const d=document.createElement('div');d.className='card p-4 text-center';d.innerHTML=`<span class="text-4xl">${r.emoji}</span><h3 class="text-deep-gold font-display font-bold mt-2">${r.name}</h3><p class="text-card-gray text-[11px]">${r.desc}</p><div class="text-deep-gold font-extrabold text-xs mt-2">🪙 ${r.cost} points</div><button onclick="redeem('${r.id}')" class="mt-2 w-full py-2 rounded-xl font-black text-xs ${can?'bg-laisee-red text-bright-gold':'bg-amber-100 text-card-gray'}">${can?'立即兌換':'積分不足'}</button>`;rg.appendChild(d)});
+  const ag=document.getElementById('all-games');ag.innerHTML='';GAMES.forEach((g,i)=>{const b=document.createElement('button');b.className='card p-4 text-center';b.onclick=()=>{if(i===0)openPlayGame();else{showToast('呢款要加入會員先玩到，㩒 Pricing 試玩 7 日！');switchTab('pricing')}};b.innerHTML=`<span class="text-4xl">${g.emoji}</span><div class="text-deep-gold font-display font-bold mt-2">${g.name}</div><div class="text-card-gray text-[11px]">${g.desc}</div>`;ag.appendChild(b)});
+  const lg=document.getElementById('ledger');lg.innerHTML=state.ledger.length?state.ledger.map(r=>`<div class="flex justify-between text-xs bg-[#FFFDF5] border border-deep-gold/15 rounded-xl px-2.5 py-1.5"><span class="text-deep-gold font-bold">${r.title}</span><span class="font-extrabold">${r.points>=0?'+':''}${r.points} pts • ${r.time}</span></div>`).join(''):`<p class="text-card-gray text-xs text-center py-2">未有紀錄，玩一次遊戲即加分！</p>`;
+}
+function redeem(id){const r=REWARDS.find(x=>x.id===id);if(state.points<r.cost){showToast('尚欠 '+(r.cost-state.points)+' points');return}state.points-=r.cost;state.ledger.unshift({title:'兌換：'+r.name,points:-r.cost,time:new Date().toTimeString().slice(0,5)});saveAll();renderAll();showToast('🎁 已兌換 '+r.name)}
+window.addEventListener('DOMContentLoaded',()=>{checkAccess();renderAll();});
 </script>
 
+<!-- Firebase (選用，換咗 apiKey 就會自動同步去雲端) -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"你的apiKey",authDomain:"phonics-land-v6.firebaseapp.com",projectId:"phonics-land-v6",storageBucket:"phonics-land-v6.appspot.com",messagingSenderId:"xxxx",appId:"xxxx"};
+try{
+  const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);
+  onAuthStateChanged(auth,async(user)=>{if(!user){await signInAnonymously(auth);return;}const ref=localStorage.getItem('phonics_ref')||'訪客';if(ref==='訪客')return;const r=doc(db,'users',ref);const s=await getDoc(r);if(!s.exists()){await setDoc(r,{ref,points:Number(localStorage.getItem('phonics_points')||0),plan:localStorage.getItem('chosen_plan')||'trial',status:'trialing',createdAt:serverTimestamp()})}});
+}catch(e){console.log('Firebase 未設定，用 localStorage 模式',e)}
+</script>
 </body>
 </html>
