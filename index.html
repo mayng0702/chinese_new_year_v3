@@ -138,7 +138,13 @@ main,header,nav{position:relative;z-index:2}
 <script>
 const SHARE_URL='https://mayng0702.github.io/chinese_new_year_v6';
 const RULES={baseGame:50,baseShare:150,vip:2,standard:1,dailyShare:20};
-const PLANS={trial:{days:7,price:0,label:'7日免費試玩'},monthly:{days:30,price:58,label:'月費 $58'},quarterly:{days:90,price:148,label:'季費 $148'},sprint14:{days:14,price:98,label:'14日衝刺營 $98'}};
+/**const PLANS={trial:{days:7,price:0,label:'7日免費試玩'},monthly:{days:30,price:58,label:'月費 $58'},quarterly:{days:90,price:148,label:'季費 $148'},sprint14:{days:14,price:98,label:'14日衝刺營 $98'}};
+**/const PLANS = [
+  { id: 'trial', name: '半小時免費試玩', price: 0, unit: '30 分鐘', desc: '試玩 1 堂 + 1 款遊戲，啱先再買', tag: '免費' },
+  { id: 'single', name: '單堂', price: 58, unit: '/ 1 鐘', desc: '1 對 1，英文 / IT / 中文點讀 (支援 NCS)', tag: '' },
+  { id: 'vip7', name: '7 天 VIP 衝刺營', price: 148, unit: '/ 7 天', desc: '每日 1 堂 1 對 1 + 每日 WhatsApp 解 1 題功課 + 進度報告', tag: '最快見效' },
+  { id: 'camp14', name: '14 天衝刺營', price: 98, unit: '/ 14 天', desc: '15 款遊戲全開 + 每日 WhatsApp 解 1 題功課 + 進度報告', tag: '最抵' },
+];
 const GAMES=[
 {id:'letter',name:'Letter Adventure',emoji:'🐻',desc:'真係玩到：聽音揀字母'},
 {id:'bingo',name:'Sound Bingo',emoji:'🎤',desc:'會員限定'},
