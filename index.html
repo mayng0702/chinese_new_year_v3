@@ -43,7 +43,7 @@ main,header,nav{position:relative;z-index:2}
 <!-- HOME -->
 <section id="tab-home" class="tab-section animate-view space-y-4">
   <div class="text-center pt-1">
-    <img src="laisee-transparent.png" class="w-56 mx-auto -mb-2" alt="Phonics Land">
+    <img src="laisee-transparent.png" class="w-56 mx-auto -mb-2" alt="麻糬樂園">
     <h1 class="gold-hero font-display font-bold text-5xl">麻糬樂園</h1>
     <p class="text-bright-gold/90 text-xs font-semibold mt-1">✨ 15 款遊戲 • 喜慶英文自然拼讀 • 7日免費試玩 ✨</p>
     <div id="trial-banner" class="mt-2 inline-block bg-black/20 border border-bright-gold/40 text-bright-gold text-xs font-bold px-3 py-1.5 rounded-full">載入中...</div>
@@ -92,7 +92,7 @@ main,header,nav{position:relative;z-index:2}
   </div>
   <div class="card p-5 space-y-3 relative overflow-hidden">
     <span class="absolute top-3 right-3 bg-laisee-red text-bright-gold text-[10px] font-black px-2 py-1 rounded-full">限時 14 日</span>
-    <h2 class="text-deep-gold font-display font-bold text-xl">🏃 14 日 Phonics 衝刺營</h2>
+    <h2 class="text-deep-gold font-display font-bold text-xl">🏃 14 日 English 衝刺營</h2>
     <p class="text-card-gray text-xs">唔係淨係玩 Game，有老師跟足 14 日</p>
     <div class="text-deep-gold"><span class="text-4xl font-black">$98</span><span class="font-bold"> / 14 日</span><span class="text-card-gray text-xs ml-1 line-through">$196</span></div>
     <ul class="text-left text-card-gray text-xs space-y-1.5"><li>✅ 15 款遊戲全開</li><li>✅ 每日 1 條 WhatsApp 功課</li><li>✅ 家長拍片，我親自聽 + 改發音</li><li>✅ 14 日後送你 1 張進度報告 + 7 日免費月費</li></ul>
@@ -196,7 +196,7 @@ function checkLetter(o){if(o===curWord.letter){const pts=addPoints('玩遊戲：
 function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2800)}
 function switchTab(n){document.querySelectorAll('.tab-section').forEach(s=>s.classList.toggle('hidden',s.id!=='tab-'+n));document.querySelectorAll('.nav-btn').forEach(b=>{const a=b.dataset.tab===n;b.classList.toggle('text-deep-gold',a);b.classList.toggle('text-card-gray',!a)});window.scrollTo({top:0,behavior:'smooth'})}
 function toggleVip(){state.isVip=!state.isVip;saveAll();renderAll();showToast(state.isVip?'👑 VIP 2x 已開':'已轉標準 1x')}
-async function shareToFriends(){if(state.shareToday>=RULES.dailyShare){showToast('今日分享已到上限');return}try{if(navigator.share)await navigator.share({title:'Phonics Land',text:'🧧 一齊嚟 Phonics Land 免費試玩 7 日！',url:SHARE_URL})}catch(e){if(e.name==='AbortError')return;window.open('https://wa.me/?text='+encodeURIComponent('🧧 一齊嚟 Phonics Land 免費試玩 7 日！ '+SHARE_URL),'_blank')}state.shareToday++;const pts=addPoints('分享給朋友',sharePts());showToast(`🧧 分享成功 +${pts} points！`)}
+async function shareToFriends(){if(state.shareToday>=RULES.dailyShare){showToast('今日分享已到上限');return}try{if(navigator.share)await navigator.share({title:'麻糬樂園',text:'🧧 一齊嚟 麻糬樂園 免費試玩 7 日！',url:SHARE_URL})}catch(e){if(e.name==='AbortError')return;window.open('https://wa.me/?text='+encodeURIComponent('🧧 一齊嚟 麻糬樂園 免費試玩 7 日！ '+SHARE_URL),'_blank')}state.shareToday++;const pts=addPoints('分享給朋友',sharePts());showToast(`🧧 分享成功 +${pts} points！`)}
 function renderAll(){
   document.getElementById('home-points').textContent=state.points+' points';document.getElementById('rewards-points').textContent=state.points+' points';document.getElementById('vip-text').textContent=state.isVip?'VIP 2x':'標準 1x';document.querySelector('.vip-text-2').textContent=state.isVip?'VIP 2x 已開':'標準 1x';
   document.getElementById('header-ref').textContent=state.level==='paid'?state.ref+' • 會員':'訪客模式';document.getElementById('profile-name').textContent=state.ref;document.getElementById('profile-exp').textContent=state.exp?('到期：'+new Date(state.exp).toLocaleDateString()):trialText();document.getElementById('profile-plan').textContent=PLANS[state.plan]?.label||'';document.getElementById('trial-banner').textContent=trialText();
